@@ -1,0 +1,26 @@
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/plus-jakarta-sans';
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+  body { @apply bg-white text-brand-charcoal font-sans antialiased; }
+  h1, h2, h3, h4 { @apply font-display text-brand-black tracking-tight; }
+  :focus-visible { @apply outline-2 outline-offset-2 outline-brand-red; }
+}
+
+@layer components {
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-lg px-5 py-3 text-sm font-semibold transition-colors duration-200 focus-visible:outline; }
+  .btn-red { @apply btn bg-brand-red text-white hover:bg-brand-red-dark; }
+  .btn-outline { @apply btn border border-brand-black/15 bg-white text-brand-black hover:border-brand-black hover:bg-brand-black hover:text-white; }
+  .btn-dark { @apply btn bg-brand-black text-white hover:bg-brand-charcoal; }
+  .container-x { @apply mx-auto w-full max-w-7xl px-5 sm:px-8; }
+  .section-eyebrow { @apply text-xs font-semibold uppercase tracking-[0.18em] text-brand-red; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
