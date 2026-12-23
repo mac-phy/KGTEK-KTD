@@ -9,9 +9,15 @@ export interface PageSeo {
 }
 
 const homeSeo: PageSeo = {
-  title: 'KG TEK LTD | Innovative Printing Solutions – Kyocera Printer Sales & Leasing',
+  title: 'KG TEK LTD | Innovative Printing Solutions & Kyocera Printers',
   description:
-    'Kyocera ECOSYS and TASKalfa multifunction printers for sale and lease from KG TEK LTD. View specifications and request a quotation on WhatsApp.',
+    "Explore KG TEK LTD's range of Kyocera ECOSYS and TASKalfa printers, discover business printing solutions, and contact our team for product enquiries.",
+}
+
+const catalogueSeo: PageSeo = {
+  title: 'Kyocera Printer Catalogue | KG TEK LTD',
+  description:
+    'Browse Kyocera ECOSYS and TASKalfa multifunction printers from KG TEK LTD. Compare product specifications and enquire about sales or leasing.',
 }
 
 const aboutSeo: PageSeo = {
@@ -46,6 +52,7 @@ const normalizePath = (pathname: string) => {
 export function getPageSeo(pathname: string): PageSeo {
   const path = normalizePath(pathname)
   if (path === '/') return homeSeo
+  if (path === '/products') return catalogueSeo
   if (path === '/about') return aboutSeo
   if (path === '/contact') return contactSeo
 
@@ -142,6 +149,16 @@ export function getStructuredData(pathname: string, siteUrl?: string) {
     },
   ]
 
+  if (path === '/' || path === '/products') {
+    const page = getPageSeo(path)
+    graph.push({
+      '@type': 'WebPage',
+      name: page.title,
+      description: page.description,
+      ...(canonical ? { url: canonical } : {}),
+    })
+  }
+
   const productSlug = path.match(/^\/products\/([^/]+)$/)?.[1]
   const product: Product | undefined = productSlug ? getProduct(productSlug) : undefined
 
@@ -168,6 +185,7 @@ export function getStructuredData(pathname: string, siteUrl?: string) {
 export function getPrerenderPaths(): string[] {
   return [
     '/',
+    '/products',
     '/about',
     '/contact',
     ...products.map((product) => `/products/${product.slug}`),

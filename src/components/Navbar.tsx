@@ -5,7 +5,7 @@ import { CloseIcon, MenuIcon } from './Icons'
 import { quoteUrl } from '../lib/whatsapp'
 
 const links = [
-  { to: '/', label: 'Products', end: true },
+  { to: '/products', label: 'Products', end: true },
   { to: '/about', label: 'About Us', end: false },
   { to: '/contact', label: 'Contact Us', end: false },
 ]

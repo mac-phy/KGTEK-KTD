@@ -6,7 +6,7 @@ React + TypeScript + Tailwind CSS (Vite). Routes are statically pre-rendered at 
     npm install
     npm run dev       # development
     npm run build     # production build and pre-render pages in /dist
-Deploy `dist/` to Netlify / Vercel / another static host. Routes are generated as clean-URL HTML files (for example, `about.html` and `products/<slug>.html`), with a static `404.html`. Vercel is configured to serve these files without `.html` suffixes.
+Deploy `dist/` to Netlify / Vercel / another static host. The homepage is `/`, the catalogue is `/products`, and product details are `/products/<slug>`. Routes are generated as clean-URL HTML files (for example, `products.html`, `about.html` and `products/<slug>.html`), with a static `404.html`. Vercel is configured to serve these files without `.html` suffixes.
 
 ## Production SEO URLs
 Set `VITE_SITE_URL` to the exact production origin before building, for example in `.env.production`:

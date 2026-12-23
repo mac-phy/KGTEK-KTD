@@ -9,7 +9,7 @@ export default function NotFound({ what = 'page' }: { what?: string }) {
         The link may be out of date. Browse our current Kyocera range or get in touch and we will help.
       </p>
       <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
-        <Link to="/#catalogue" className="btn-red">View all products</Link>
+        <Link to="/products#catalogue" className="btn-red">View all products</Link>
         <Link to="/contact" className="btn-outline">Contact Us</Link>
       </div>
     </section>

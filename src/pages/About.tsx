@@ -37,7 +37,7 @@ export default function About() {
             <p>We offer Kyocera printer sales and leasing services, delivering reliable printing solutions tailored to the operational needs of businesses.</p>
             <p>Our goal is to help organizations access efficient, dependable and cost-effective document printing technology.</p>
           </div>
-          <Link to="/#catalogue" className="btn-red mt-8">Browse our printers</Link>
+          <Link to="/products#catalogue" className="btn-red mt-8">Browse our printers</Link>
         </div>
 
         <div aria-hidden="false" className="grid grid-cols-2 gap-4">

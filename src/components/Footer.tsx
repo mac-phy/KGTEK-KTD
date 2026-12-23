@@ -19,7 +19,7 @@ export function Footer() {
         <div>
           <h2 className={colTitle}>Quick links</h2>
           <ul className="space-y-3">
-            <li><Link className={link} to="/">Products</Link></li>
+            <li><Link className={link} to="/products">Products</Link></li>
             <li><Link className={link} to="/about">About Us</Link></li>
             <li><Link className={link} to="/contact">Contact Us</Link></li>
           </ul>
@@ -28,8 +28,8 @@ export function Footer() {
         <div>
           <h2 className={colTitle}>Product series</h2>
           <ul className="space-y-3">
-            <li><Link className={link} to="/?series=ECOSYS#catalogue">ECOSYS Series</Link></li>
-            <li><Link className={link} to="/?series=TASKalfa#catalogue">TASKalfa Series</Link></li>
+            <li><Link className={link} to="/products?series=ECOSYS#catalogue">ECOSYS Series</Link></li>
+            <li><Link className={link} to="/products?series=TASKalfa#catalogue">TASKalfa Series</Link></li>
           </ul>
         </div>
 

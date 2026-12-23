@@ -37,8 +37,8 @@ export default function ProductDetail() {
         <div className="container-x py-4">
           <Breadcrumbs
             items={[
-              { label: 'Products', to: '/#catalogue' },
-              { label: `${product.series} Series`, to: `/?series=${product.series}#catalogue` },
+              { label: 'Products', to: '/products#catalogue' },
+              { label: `${product.series} Series`, to: `/products?series=${product.series}#catalogue` },
               { label: product.model },
             ]}
           />
